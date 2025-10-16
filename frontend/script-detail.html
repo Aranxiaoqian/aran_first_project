@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剧本详情 - 儿童红色剧本杀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#D81E05',
+            secondary: '#FFB703',
+            neutral: { 100: '#FFF5F2', 200: '#FEEAE6', 800: '#333333' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+      .bg-gradient-primary { background: linear-gradient(135deg, #D81E05 0%, #9A1102 100%); }
+      .fade-in { animation: fadeIn 0.5s ease-in; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .slide-up { animation: slideUp 0.5s ease-out; }
+      @keyframes slideUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-neutral-100 font-sans">
+  <nav class="bg-white/80 backdrop-blur-lg shadow-md fixed w-full z-20 transition-all duration-300" id="navbar">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center space-x-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center shadow-md">
+          <i class="fa fa-book text-white text-xl"></i>
+        </div>
+        <span class="text-xl font-bold text-neutral-800">儿童红色剧本杀</span>
+      </a>
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html#home" class="text-neutral-800 hover:text-primary font-medium transition-colors">首页</a>
+        <a href="index.html#features" class="text-neutral-800 hover:text-primary font-medium transition-colors">特色</a>
+        <a href="index.html#scripts" class="text-neutral-800 hover:text-primary font-medium transition-colors">热门剧本</a>
+        <a href="index.html#create" class="text-neutral-800 hover:text-primary font-medium transition-colors">开始创作</a>
+      </div>
+      <button class="md:hidden text-neutral-800 hover:text-primary" id="mobileMenuBtn">
+        <i class="fa fa-bars text-2xl"></i>
+      </button>
+    </div>
+    <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobileMenu">
+      <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+        <a href="index.html#home" class="py-2 text-neutral-800 hover:text-primary transition-colors">首页</a>
+        <a href="index.html#features" class="py-2 text-neutral-800 hover:text-primary transition-colors">特色</a>
+        <a href="index.html#scripts" class="py-2 text-neutral-800 hover:text-primary transition-colors">热门剧本</a>
+        <a href="index.html#create" class="py-2 text-neutral-800 hover:text-primary transition-colors">开始创作</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 pt-28 pb-16">
+    <div class="mb-8">
+      <a href="index.html#scripts" class="inline-flex items-center text-primary hover:underline font-medium transition-colors">
+        <i class="fa fa-arrow-left mr-2"></i>
+        <span>返回剧本列表</span>
+      </a>
+    </div>
+
+    <div id="script-detail-container">
+      <div id="loading-indicator" class="flex flex-col justify-center items-center h-96">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary"></div>
+        <p class="mt-4 text-neutral-600 text-lg">正在加载剧本...</p>
+      </div>
+      <div id="error-message" class="hidden text-center p-16 bg-white rounded-xl shadow-lg">
+        <i class="fa fa-exclamation-triangle text-red-500 text-5xl mb-4"></i>
+        <h2 class="text-3xl font-bold mb-2">加载剧本失败</h2>
+        <p class="text-neutral-600">无法获取剧本详情，请检查网络或稍后再试。</p>
+      </div>
+      
+      <template id="script-template">
+        <div class="script-detail-content slide-up">
+          <header class="relative h-72 md:h-96 rounded-2xl overflow-hidden shadow-2xl mb-12">
+            <img data-id="imageUrl" alt="剧本封面" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end">
+              <div class="p-8 md:p-12 text-white">
+                <div data-id="tags" class="flex flex-wrap gap-3 mb-4"></div>
+                <h1 data-id="title" class="text-4xl md:text-5xl font-extrabold mb-2 text-shadow"></h1>
+              </div>
+            </div>
+          </header>
+
+          <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+            <div data-id="content" class="max-w-5xl mx-auto space-y-10"></div>
+            <div class="flex flex-wrap justify-center gap-6 p-8 mt-10 border-t-2 border-dashed border-neutral-200">
+                <button data-action="print" class="px-8 py-3.5 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all flex items-center group shadow-md hover:shadow-lg btn">
+                  <i class="fa fa-print mr-2 group-hover:scale-110 transition-transform"></i>
+                  <span>打印剧本</span>
+                </button>
+                <button data-action="share" class="px-8 py-3.5 bg-white text-primary border-2 border-primary font-bold rounded-lg hover:bg-primary/5 transition-all flex items-center group btn">
+                  <i class="fa fa-share-alt mr-2 group-hover:scale-110 transition-transform"></i>
+                  <span>分享剧本</span>
+                </button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </main>
+
+  <footer class="bg-neutral-800 text-white py-8 mt-16">
+    <div class="container mx-auto px-4 text-center">
+      <div class="border-t border-neutral-700 pt-8 text-neutral-500 text-sm">
+        <p>© 2025 儿童红色剧本杀 版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // JavaScript 逻辑保持不变，因为您提供的JS已经很完善
+    // 这里仅为占位，实际应链接您提供的 `script-detail.js` 或将JS代码放在这里
+    document.addEventListener('DOMContentLoaded', function () {
+      //const API_BASE_URL = '/api/scripts';
+      const API_BASE_URL = 'http://localhost:3006/api/scripts';
+      const container = document.getElementById('script-detail-container');
+      const loadingIndicator = document.getElementById('loading-indicator');
+      const errorMessage = document.getElementById('error-message');
+      const scriptTemplate = document.getElementById('script-template');
+      let currentScriptData = null;
+
+      async function loadScriptDetail() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const scriptId = urlParams.get('id');
+          if (!scriptId) throw new Error('未提供剧本ID');
+
+          const response = await fetch(`${API_BASE_URL}/${scriptId}`);
+          if (!response.ok) throw new Error(`获取剧本失败，状态码: ${response.status}`);
+          
+          const script = await response.json();
+          currentScriptData = script;
+          renderScript(script);
+
+        } catch (error) {
+          console.error('加载剧本详情时出错:', error);
+          showError();
+        } finally {
+          loadingIndicator.classList.add('hidden');
+        }
+      }
+
+      function beautifyScriptContent(script) {
+        if (!script || !script.content) return '<p class="text-neutral-600">抱歉，无法生成剧本内容。</p>';
+
+        const tempContainer = document.createElement('div');
+        tempContainer.innerHTML = script.content;
+
+        let finalHtml = '';
+        const headings = tempContainer.querySelectorAll('h4');
+
+        headings.forEach((heading) => {
+          const moduleTitle = heading.textContent.trim();
+          let moduleContentElements = [];
+          let nextElement = heading.nextElementSibling;
+          while (nextElement && nextElement.tagName !== 'H4') {
+            moduleContentElements.push(nextElement.cloneNode(true));
+            nextElement = nextElement.nextElementSibling;
+          }
+          const contentHtml = moduleContentElements.map(el => el.outerHTML).join('');
+
+          switch (moduleTitle) {
+            case '故事背景':
+              finalHtml += `<div class="p-6 bg-primary/5 rounded-lg border-l-4 border-primary"><h4 class="text-2xl font-bold text-primary mb-3 flex items-center"><i class="fa fa-book mr-3"></i>${moduleTitle}</h4><div class="prose max-w-none text-neutral-700">${contentHtml}</div></div>`;
+              break;
+            case '角色设置':
+              const roleListContainer = document.createElement('div');
+              roleListContainer.innerHTML = contentHtml;
+              roleListContainer.querySelectorAll('li').forEach(li => {
+                  const liContent = li.innerHTML;
+                  const nameMatch = liContent.match(/(\*\*|【)(.*?)(\*\*|】)/);
+                  let roleName = '';
+                  let roleDesc = liContent;
+                  if (nameMatch) {
+                      roleName = nameMatch[2];
+                      roleDesc = liContent.replace(/(\*\*|【)(.*?)(\*\*|】)[:：]?\s*/, '').trim();
+                  }
+                  li.className = 'p-4 border rounded-lg bg-white shadow-sm transition-all hover:shadow-md hover:border-primary/50';
+                  li.innerHTML = `<div class="font-bold text-primary text-lg mb-2">${roleName}</div><div class="text-neutral-600">${roleDesc}</div>`;
+              });
+              finalHtml += `<div><h4 class="text-2xl font-bold text-primary mb-4 flex items-center"><i class="fa fa-users mr-3"></i>${moduleTitle}</h4><div class="space-y-4">${roleListContainer.querySelector('ul')?.innerHTML || ''}</div></div>`;
+              break;
+            case '剧情任务':
+            case '游戏目标':
+              const taskContainer = document.createElement('div');
+              taskContainer.innerHTML = contentHtml;
+              taskContainer.querySelectorAll('li').forEach(li => {
+                  let iconClass = 'fa-star text-yellow-500';
+                  if (li.textContent.includes('任务')) iconClass = 'fa-tasks text-blue-500';
+                  if (li.textContent.includes('目标')) iconClass = 'fa-flag-checkered text-green-500';
+                  li.className = 'flex items-start p-3 bg-white border border-neutral-200 rounded-lg shadow-sm mb-2';
+                  li.innerHTML = `<i class="fa ${iconClass} mt-1 mr-4 text-xl w-6 text-center"></i><div class="flex-1">${li.innerHTML}</div>`;
+              });
+              const sectionIcon = moduleTitle === '剧情任务' ? 'fa-tasks' : 'fa-flag-checkered';
+              finalHtml += `<div><h4 class="text-2xl font-bold text-primary mb-4 flex items-center"><i class="fa ${sectionIcon} mr-3"></i>${moduleTitle}</h4><div class="space-y-3">${taskContainer.querySelector('ul')?.innerHTML || ''}</div></div>`;
+              break;
+            case '主持人手册':
+              const hostGuideContainer = document.createElement('div');
+              hostGuideContainer.innerHTML = contentHtml;
+              hostGuideContainer.querySelectorAll('ul').forEach(ul => ul.classList.add('ml-5', 'list-disc', 'space-y-2'));
+              finalHtml += `<details class="bg-yellow-50 border border-yellow-300 rounded-lg group"><summary class="p-4 cursor-pointer flex justify-between items-center font-bold text-yellow-800 text-lg"> <span class="flex items-center"><i class="fa fa-lock mr-3"></i>${moduleTitle} (点击展开)</span><i class="fa fa-chevron-down transition-transform group-open:rotate-180"></i></summary><div class="p-6 border-t border-yellow-300 prose max-w-none text-neutral-800">${hostGuideContainer.innerHTML}</div></details>`;
+              break;
+            default:
+              finalHtml += `<div class="p-6 bg-gray-50 rounded-lg border border-gray-200"><h4 class="text-2xl font-bold text-gray-800 mb-3">${moduleTitle}</h4><div class="prose max-w-none">${contentHtml}</div></div>`;
+          }
+        });
+        return finalHtml;
+      }
+
+      function renderScript(script) {
+        const templateContent = scriptTemplate.content.cloneNode(true);
+        const scriptElement = templateContent.querySelector('.script-detail-content');
+        
+        scriptElement.querySelector('[data-id="title"]').textContent = script.title;
+        document.title = `${script.title} - 剧本详情`;
+        scriptElement.querySelector('[data-id="imageUrl"]').src = script.imageUrl || 'assets/images/script-default.jpg';
+        scriptElement.querySelector('[data-id="imageUrl"]').alt = script.title;
+        
+        const tagsContainer = scriptElement.querySelector('[data-id="tags"]');
+        tagsContainer.innerHTML = `
+          <span class="bg-white/30 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium">适合年龄: ${script.ageRange || '未知'}</span>
+          <span class="bg-white/30 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium">${script.playerNum || '未知'}人</span>
+          <span class="bg-white/30 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium">难度: ${script.difficulty || '未知'}</span>
+          <span class="bg-yellow-500/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold flex items-center"><i class="fa fa-star mr-1"></i> ${script.rating || '暂无'}</span>
+        `;
+
+        const contentContainer = scriptElement.querySelector('[data-id="content"]');
+        contentContainer.innerHTML = beautifyScriptContent(script);
+
+        container.innerHTML = '';
+        container.appendChild(scriptElement);
+      }
+
+      function showError() {
+        errorMessage.classList.remove('hidden');
+      }
+
+      container.addEventListener('click', function(event) {
+          const printBtn = event.target.closest('[data-action="print"]');
+          if (printBtn) window.print();
+          
+          const shareBtn = event.target.closest('[data-action="share"]');
+          if (shareBtn && currentScriptData) shareScript(currentScriptData);
+      });
+      
+      function shareScript(script) {
+        const shareText = `我发现了一个很棒的红色剧本：${script.title}，快来看看吧！`;
+        if (navigator.share) {
+          navigator.share({ title: script.title, text: shareText, url: window.location.href }).catch(() => copyLinkFallback());
+        } else {
+          copyLinkFallback();
+        }
+      }
+
+      function copyLinkFallback() {
+        navigator.clipboard.writeText(window.location.href).then(() => alert('分享链接已复制到剪贴板！')).catch(() => alert('复制链接失败。'));
+      }
+      
+      (function setupUI() {
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('py-2', window.scrollY > 50);
+          navbar.classList.toggle('shadow-lg', window.scrollY > 50);
+          navbar.classList.toggle('py-3', window.scrollY <= 50);
+          navbar.classList.toggle('shadow-md', window.scrollY <= 50);
+        });
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      })();
+
+      loadScriptDetail();
+    });
+  </script>
+</body>
+
+</html>

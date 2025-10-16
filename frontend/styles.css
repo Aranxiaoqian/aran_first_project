@@ -1,0 +1,584 @@
+/*
+ * =================================================================================
+ * 全局与基础样式 (Global & Base Styles)
+ * =================================================================================
+ */
+ body {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #D81E05; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #A91704; }
+
+/* 文本阴影 */
+.text-shadow { text-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.text-shadow-strong { text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+
+/*
+* =================================================================================
+* 柔和背景光晕 (Light Aurora Background)
+* =================================================================================
+*/
+.light-aurora-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.light-aurora-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+}
+
+.light-aurora-shape.shape1 {
+  width: 50vw;
+  height: 50vw;
+  background: #D81E05;
+  top: -10vh;
+  left: -15vw;
+  animation: move1 20s infinite alternate;
+}
+
+.light-aurora-shape.shape2 {
+  width: 40vw;
+  height: 40vw;
+  background: #FFB703;
+  bottom: -15vh;
+  right: -20vw;
+  animation: move2 25s infinite alternate;
+}
+
+@keyframes move1 {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(100px, 50px) rotate(30deg); }
+}
+@keyframes move2 {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(-80px, -40px) rotate(-40deg); }
+}
+
+/*
+* =================================================================================
+* 导航栏 (Navigation Bar)
+* =================================================================================
+*/
+#navbar {
+  background: transparent;
+  transition: all 0.3s ease-in-out;
+}
+
+#navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.nav-link {
+  position: relative;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.nav-link:hover { color: #D81E05; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: #D81E05;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/*
+* =================================================================================
+* 头部与通用按钮 (Header & General Buttons)
+* =================================================================================
+*/
+.animated-gradient-text {
+  background: linear-gradient(90deg, #FFB703, #D81E05, #FFB703);
+  background-size: 200% auto;
+  color: #fff;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine { to { background-position: 200% center; } }
+
+.perspective-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.perspective-card > div { transition: transform 0.4s ease; }
+.perspective-card:hover > div { transform: rotateY(-5deg) rotateX(8deg) scale(1.05); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  font-weight: bold;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.btn-primary {
+  background: #D81E05;
+  color: white;
+  box-shadow: 0 4px 15px -5px rgba(216, 30, 5, 0.5);
+}
+.btn-primary:hover {
+  background: #A91704;
+  box-shadow: 0 6px 20px -5px rgba(216, 30, 5, 0.7);
+  transform: translateY(-2px);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+.btn-primary:hover::after { left: 150%; }
+
+.btn-secondary {
+  background: white;
+  color: #D81E05;
+  border: 2px solid #D81E05;
+}
+.btn-secondary:hover {
+  background: #D81E05;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/*
+* =================================================================================
+* 特色卡片 (Feature Cards)
+* =================================================================================
+*/
+.feature-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid #FEEAE6;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px -5px rgba(216, 30, 5, 0.15);
+}
+
+.feature-icon {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #D81E05, #ff4d29);
+  color: white;
+  box-shadow: 0 4px 12px rgba(216, 30, 5, 0.4);
+  transition: transform 0.3s ease;
+}
+.feature-card:hover .feature-icon { transform: scale(1.1) rotate(-10deg); }
+
+/*
+* =================================================================================
+* 表单 (Forms)
+* =================================================================================
+*/
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #FFF;
+  border: 2px solid #FEEAE6;
+  border-radius: 0.5rem;
+  color: #333;
+  transition: all 0.3s ease;
+}
+.form-select:focus {
+  outline: none;
+  border-color: #D81E05;
+  box-shadow: 0 0 0 3px rgba(216, 30, 5, 0.2);
+}
+
+#resultBox .result-btn {
+  color: #D81E05;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+#resultBox .result-btn:hover { color: #A91704; }
+
+/*
+* =================================================================================
+* 页脚 (Footer)
+* =================================================================================
+*/
+.social-icon {
+  color: #a0aec0; /* neutral-400 */
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.social-icon:hover {
+  color: white;
+  transform: scale(1.2);
+}
+
+/*
+* =================================================================================
+* 滚动触发动画 (Scroll Triggered Animations)
+* =================================================================================
+*/
+[data-scroll-animation] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+[data-scroll-animation].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+* =================================================================================
+* 初始入场动画 (Initial Load Animations)
+* =================================================================================
+*/
+.animate-fade-in-up {
+  animation: initialFadeInUp 0.8s 0.1s cubic-bezier(0.215, 0.610, 0.355, 1.000) both;
+}
+@keyframes initialFadeInUp {
+  from { transform: translate3d(0, 40px, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+/*
+ * =================================================================================
+ * 新增：动态撒花效果 (Dynamic Petal Effect)
+ * =================================================================================
+ */
+ #petal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* 让鼠标可以点击穿透此层 */
+  overflow: hidden;
+  z-index: 999;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  background-color: #D81E05; /* 红色 */
+  border-radius: 150% 0;
+  animation: fall linear infinite;
+  transform-origin: center center;
+}
+
+.petal.gold {
+  background-color: #FFB703; /* 金色 */
+}
+
+/* 随机生成不同的下落轨迹和速度 */
+.petal:nth-child(5n) { transform: rotate(30deg); }
+.petal:nth-child(5n+1) { transform: rotate(70deg); }
+.petal:nth-child(5n+2) { transform: rotate(-50deg); }
+.petal:nth-child(5n+3) { transform: rotate(-20deg); }
+.petal:nth-child(5n+4) { transform: rotate(10deg); }
+
+
+@keyframes fall {
+  0% {
+      transform: translateY(0vh) rotate(0deg);
+      opacity: 1;
+  }
+  100% {
+      transform: translateY(105vh) rotate(360deg);
+      opacity: 0;
+  }
+}
+
+/*
+ * =================================================================================
+ * 新增：全局背景点击涟漪效果 (Global Background Click Ripple) - 水波纹版
+ * =================================================================================
+ */
+ .page-ripple {
+  position: fixed;
+  border-radius: 50%;
+  
+  /* 核心修改：从背景色改为边框，实现水波纹效果 */
+  background: transparent;
+  border: 2px solid rgba(216, 30, 5, 0.5); /* 您可以调整边框宽度和颜色 */
+
+  transform: scale(0);
+  animation: page-ripple-animation 0.8s ease-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes page-ripple-animation {
+  to {
+      /* 核心修改：减小扩散倍数，让范围更小 */
+      transform: scale(2.5); 
+      opacity: 0;
+  }
+}
+/*
+ * =================================================================================
+ * 新增：盲盒泡泡功能 (Blind Box Bubble Feature)
+ * =================================================================================
+ */
+ .bubble {
+  position: absolute;
+  bottom: -200px; /* 从屏幕外开始 */
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(216, 30, 5, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  animation: floatUp 10s linear infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bubble:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(216, 30, 5, 0.5), inset 0 0 15px rgba(255, 255, 255, 1);
+}
+
+.bubble-text {
+  font-weight: bold;
+  color: #A91704;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  user-select: none; /* 禁止选中文本 */
+}
+
+/* 泡泡漂浮动画 */
+@keyframes floatUp {
+  0% {
+      transform: translateY(0) translateX(0);
+  }
+  50% {
+      transform: translateY(-60vh) translateX(20px);
+  }
+  100% {
+      transform: translateY(-120vh) translateX(-20px);
+  }
+}
+/*
+ * =================================================================================
+ * 新增：热门剧本与头部图片轮播 (Scripts & Header Carousel)
+ * =================================================================================
+ */
+
+/* 热门剧本轮播样式 */
+.carousel-track {
+  transition: transform 0.5s ease-in-out;
+  gap: 1.5rem; /* 24px */
+}
+
+.script-card {
+  flex-shrink: 0; /* 防止卡片被压缩 */
+  width: calc((100% / 3) - 1rem); /* 默认显示3个，减去部分gap */
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #FEEAE6;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+.script-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px -5px rgba(216, 30, 5, 0.15);
+  border-color: #D81E05;
+}
+.script-card-image-wrapper {
+  overflow: hidden;
+  height: 180px;
+}
+.script-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.script-card:hover .script-card-image {
+  transform: scale(1.1);
+}
+.script-card-content {
+  padding: 1.25rem;
+}
+
+/* 响应式调整：平板设备，显示2个 */
+@media (max-width: 1024px) {
+  .script-card {
+      width: calc((100% / 2) - 0.75rem);
+  }
+}
+
+/* 响应式调整：移动设备，显示1个 */
+@media (max-width: 767px) {
+  .script-card {
+      width: 100%;
+  }
+}
+/*
+ * =================================================================================
+ * 新增：轮播导航按钮样式
+ * =================================================================================
+ */
+ .carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 9999px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid #eee;
+}
+
+.carousel-btn:hover {
+  background-color: #D81E05;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/*
+ * =================================================================================
+ * 新增：关于我们模态框 (Info Modal)
+ * =================================================================================
+ */
+
+/* 当模态框打开时，添加到 body 上的类，用于禁止背景滚动 */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* 模态框的显示/隐藏动画 */
+#info-modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#info-modal-overlay.visible #info-modal-content {
+  transform: scale(1);
+}
+
+/*
+ * =================================================================================
+ * 新增：盲盒结果模态框 (Blind Box Result Modal)
+ * =================================================================================
+ */
+
+/* 当盲盒结果模态框打开时，应用的显示样式 */
+#blind-box-result-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#blind-box-result-overlay.visible #blind-box-result-content {
+  transform: scale(1);
+}
+
+/* 自定义模态框内部滚动条 */
+#info-modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+#info-modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+#info-modal-content::-webkit-scrollbar-thumb {
+  background: #D81E05;
+  border-radius: 3px;
+}
+#info-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #A91704;
+}
+/* ★★★ 请将此段CSS代码添加到您的 styles.css 文件中 ★★★ */
+.download-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #EFEFEF; /* 浅灰色背景 */
+  color: #333; /* 深灰色文字 */
+  border: 1px solid #DDDDDD;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.download-btn:hover {
+  background-color: #DDDDDD; /* 悬停时颜色加深 */
+  border-color: #CCCCCC;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.download-btn .fa {
+  transition: transform 0.2s ease-in-out;
+}
+
+.download-btn:hover .fa {
+  transform: scale(1.1);
+}

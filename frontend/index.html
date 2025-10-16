@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童红色剧本杀生成器 - 传承红色基因</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#D81E05',
+            'primary-dark': '#A91704',
+            secondary: '#FFB703',
+            neutral: { 100: '#FFF5F2', 200: '#FEEAE6', 600: '#555555', 800: '#333333' }
+          },
+          fontFamily: {
+            sans: ['Noto Sans SC', 'system-ui', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-neutral-100 font-sans overflow-x-hidden">
+  <div id="petal-container"></div>
+  <div class="light-aurora-background">
+    <div class="light-aurora-shape shape1"></div>
+    <div class="light-aurora-shape shape2"></div>
+  </div>
+
+  <nav class="fixed w-full z-30 transition-all duration-300" id="navbar">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#home" class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md">
+          <i class="fa fa-book text-white text-xl"></i>
+        </div>
+        <span class="text-xl font-bold text-neutral-800">儿童红色剧本杀</span>
+      </a>
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="nav-link"><span>首页</span></a>
+        <a href="#features" class="nav-link"><span>产品特色</span></a>
+        <a href="#scripts" class="nav-link"><span>热门剧本</span></a>
+        <a href="#create" class="nav-link"><span>开始创作</span></a>
+         <a href="#audio" class="nav-link"><span>百搭音频</span></a>
+      </div>
+      <button class="md:hidden text-neutral-800 hover:text-primary" id="mobileMenuBtn">
+        <i class="fa fa-bars text-2xl"></i>
+      </button>
+    </div>
+    <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobileMenu">
+      <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+        <a href="#home" class="py-2 text-neutral-800 hover:text-primary transition-colors">首页</a>
+        <a href="#features" class="py-2 text-neutral-800 hover:text-primary transition-colors">产品特色</a>
+        <a href="#scripts" class="py-2 text-neutral-800 hover:text-primary transition-colors">热门剧本</a>
+        <a href="#create" class="py-2 text-neutral-800 hover:text-primary transition-colors">开始创作</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="container mx-auto px-4 z-10">
+      <div class="flex flex-col md:flex-row items-center gap-12 md:justify-between">
+        <div class="md:w-1/2 lg:w-5/12 text-center md:text-left">
+          <h1
+            class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-neutral-800 mb-6 animate-fade-in-up">
+            <span class="animated-gradient-text">红色剧本杀</span><br>
+            在游戏中传承革命精神
+          </h1>
+          <p class="text-lg text-neutral-600 mb-10 max-w-xl mx-auto md:mx-0 animate-fade-in-up"
+            style="animation-delay: 0.2s;">
+            通过沉浸式角色扮演，让孩子们亲身体验革命先辈的英勇事迹，在寓教于乐中培养爱国情怀、历史责任感和团队协作能力。
+          </p>
+          <div
+            class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start animate-fade-in-up"
+            style="animation-delay: 0.4s;">
+            <a href="#create" class="btn btn-primary group">
+              <i class="fa fa-magic mr-2 transition-transform duration-300 group-hover:rotate-12"></i>立即创作
+            </a>
+            <button id="open-modal-btn" class="btn btn-secondary group">
+              <i class="fa fa-info-circle mr-2 transition-transform duration-300 group-hover:scale-110"></i>了解更多
+            </button>
+            <button id="blindBoxBtn"
+              class="btn btn-secondary group bg-secondary/20 border-secondary text-secondary hover:bg-secondary hover:text-white">
+              <i class="fa fa-gift mr-2 transition-transform duration-300 group-hover:animate-bounce"></i>开启盲盒
+            </button>
+          </div>
+        </div>
+
+        <div class="md:w-1/2 lg:w-6/12 relative animate-fade-in-up" style="animation-delay: 0.6s;">
+          <div id="header-carousel-container"
+            class="relative rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300 aspect-video w-full mx-auto">
+            <div id="header-carousel-track" class="flex h-full transition-transform duration-700 ease-in-out">
+              <div class="w-full flex-shrink-0 h-full">
+                <img src="assets/images/carousel-1.jpg" alt="谢家湾街道红色管家服务中心" class="w-full h-full object-cover">
+              </div>
+              <div class="w-full flex-shrink-0 h-full">
+                <img src="assets/images/carousel-2.jpg" alt="谢家湾红色剧本杀主题墙" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6 text-white">
+              <h3 class="text-2xl font-bold mb-2 text-shadow-strong">沉浸式历史体验</h3>
+              <p class="text-sm text-white/90 text-shadow">让历史不再是书本上的文字</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-16" data-scroll-animation="fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-800 mb-4">寓教于乐的核心特色</h2>
+        <p class="text-lg text-neutral-600">我们不仅仅是游戏，更是一堂生动的爱国主义教育实践课。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="feature-card" data-scroll-animation="fade-in-up" data-scroll-delay="0">
+          <div class="feature-icon"><i class="fa fa-film text-4xl"></i></div>
+          <h3 class="text-2xl font-bold mb-3 text-neutral-800">沉浸式故事</h3>
+          <p class="text-neutral-600">我们提供电影级的剧本大纲和生动的角色设定，让每个孩子都能化身故事主角，亲历那段激情燃烧的岁月。</p>
+        </div>
+        <div class="feature-card" data-scroll-animation="fade-in-up" data-scroll-delay="200">
+          <div class="feature-icon"><i class="fa fa-users text-4xl"></i></div>
+          <h3 class="text-2xl font-bold mb-3 text-neutral-800">团队协作</h3>
+          <p class="text-neutral-600">每个剧本都精心设计了团队任务和个人使命，引导孩子们学会沟通、协作与担当。</p>
+        </div>
+        <div class="feature-card" data-scroll-animation="fade-in-up" data-scroll-delay="400">
+          <div class="feature-icon"><i class="fa fa-lightbulb-o text-4xl"></i></div>
+          <h3 class="text-2xl font-bold mb-3 text-neutral-800">创造性思维</h3>
+          <p class="text-neutral-600">开放式剧情和多线索设计，鼓励孩子们独立思考、发挥想象力，培养解决复杂问题的能力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scripts" class="py-20 bg-neutral-100">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-16" data-scroll-animation="fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-800 mb-4">热门剧本推荐</h2>
+        <p class="text-lg text-neutral-600">探索我们精心设计的红色主题剧本，开启一段难忘的红色之旅。</p>
+      </div>
+      <div id="scripts-carousel-container" class="relative">
+        <div class="carousel-container overflow-hidden">
+          <div id="carousel-track" class="carousel-track flex">
+            <div class="loading-indicator flex justify-center items-center h-64 w-full">
+              <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary"></div>
+              <p class="ml-4 text-neutral-600">剧本加载中...</p>
+            </div>
+          </div>
+        </div>
+        <button id="carousel-prev-btn" class="carousel-btn left-0 md:-left-4">&lt;</button>
+        <button id="carousel-next-btn" class="carousel-btn right-0 md:-right-4">&gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-neutral-800 mb-4">我们的教育理念</h2>
+      <p class="text-lg text-neutral-600 max-w-3xl mx-auto">
+        我们坚信，最好的学习发生在引人入胜的故事和身临其境的体验中。通过“红色剧本杀”，我们致力于将抽象的历史知识转化为孩子们能够亲身参与、深刻感受的鲜活记忆，培育他们成为有理想、有担当的时代新人。</p>
+    </div>
+  </section>
+
+  <section id="create" class="py-20 bg-white">
+    <div class="container mx-auto px-4" data-scroll-animation="fade-in-up">
+      <div
+        class="max-w-4xl mx-auto bg-white/70 backdrop-blur-lg rounded-2xl shadow-2xl p-8 md:p-12 border border-neutral-200">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-800 mb-8 text-center">开始您的创作之旅</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div>
+            <label for="storyTheme" class="form-label"><i class="fa fa-book mr-2"></i>故事主题</label>
+            <select id="storyTheme" class="form-select">
+              <option value="重庆风云">重庆风云</option>
+              <option value="长征">长征</option>
+              <option value="抗日战争">抗日战争</option>
+              <option value="解放战争">解放战争</option>
+              <option value="抗美援朝">抗美援朝</option>
+              <option value="延安故事">延安故事</option>
+            </select>
+          </div>
+          <div>
+            <label for="playerNum" class="form-label"><i class="fa fa-users mr-2"></i>玩家人数</label>
+            <select id="playerNum" class="form-select">
+              <option value="4">4人</option>
+              <option value="5">5人</option>
+              <option value="6" selected>6人</option>
+              <option value="7">7人</option>
+              <option value="8">8人</option>
+            </select>
+          </div>
+          <div>
+            <label for="difficulty" class="form-label"><i class="fa fa-sliders mr-2"></i>难度级别</label>
+            <select id="difficulty" class="form-select">
+              <option value="easy">简单 (6-8岁)</option>
+              <option value="medium" selected>中等 (9-12岁)</option>
+              <option value="hard">困难 (13岁+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="duration" class="form-label"><i class="fa fa-clock-o mr-2"></i>游戏时长</label>
+            <select id="duration" class="form-select">
+              <option value="45">45分钟</option>
+              <option value="60" selected>1小时</option>
+              <option value="90">1.5小时</option>
+            </select>
+          </div>
+        </div>
+        <button id="generateBtn" class="btn btn-primary w-full text-lg group">
+          <i class="fa fa-magic mr-3 transition-transform duration-300 group-hover:rotate-12"></i> 一键生成专属剧本
+        </button>
+        <div id="resultBox" class="mt-10 p-6 bg-neutral-100 rounded-xl border border-neutral-200 shadow-inner hidden">
+          <div class="flex justify-between items-center mb-4 border-b pb-4 border-neutral-300">
+            <h3 id="resultTitle" class="text-2xl font-bold text-neutral-800"></h3>
+            <div class="flex gap-4">
+              <button id="saveBtn" class="result-btn"><i class="fa fa-save mr-1"></i> 保存</button>
+              <button id="printBtn" class="result-btn"><i class="fa fa-print mr-1"></i> 打印</button>
+              <button id="shareBtn" class="result-btn"><i class="fa fa-share-alt mr-1"></i> 分享</button>
+            </div>
+          </div>
+          <div id="resultContent" class="space-y-6 text-neutral-800"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audio" class="py-20 bg-neutral-100">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-16" data-scroll-animation="fade-in-up">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-800 mb-4">百搭音频库</h2>
+        <p class="text-lg text-neutral-600">为您的剧本故事增添沉浸式背景音乐，点击即可播放。</p>
+
+      </div>
+      <div class="max-w-3xl mx-auto space-y-6">
+
+        <div class="audio-player-card" data-scroll-animation="fade-in-up">
+          <div class="flex-shrink-0 text-primary text-3xl w-16 text-center">
+            <i class="fa fa-user-secret"></i>
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-bold text-lg text-neutral-800">悬疑紧张 (Suspense)</h3>
+            <p class="text-sm text-neutral-600 mb-3">适用于：情报战、抓内鬼、潜伏、秘密任务等环节。</p>
+            <audio controls class="w-full audio-element" src="assets/audio/suspense.mp3"></audio>
+            <a href="assets/audio/suspense.mp3" download="悬疑紧张.mp3" class="download-btn group">
+              <i class="fa fa-download mr-2"></i>
+              下载此音频
+            </a>
+          </div>
+        </div>
+
+        <div class="audio-player-card" data-scroll-animation="fade-in-up" data-scroll-delay="200">
+          <div class="flex-shrink-0 text-primary text-3xl w-16 text-center">
+            <i class="fa fa-flag"></i>
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-bold text-lg text-neutral-800">英雄史诗 (Heroic)</h3>
+            <p class="text-sm text-neutral-600 mb-3">适用于：长征、抗美援朝、英勇冲锋、取得胜利等宏大叙事。</p>
+            <audio controls class="w-full audio-element" src="assets/audio/heroic.mp3"></audio>
+            <a href="assets/audio/heroic.mp3" download="英雄史诗.mp3" class="download-btn group">
+              <i class="fa fa-download mr-2"></i>
+              下载此音频
+            </a>
+          </div>
+        </div>
+
+        <div class="audio-player-card" data-scroll-animation="fade-in-up" data-scroll-delay="400">
+          <div class="flex-shrink-0 text-primary text-3xl w-16 text-center">
+            <i class="fa fa-book"></i>
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-bold text-lg text-neutral-800">悲壮深情 (Somber & Emotional)</h3>
+            <p class="text-sm text-neutral-600 mb-3">适用于：英雄牺牲、告别、回忆、复盘升华等情感时刻。</p>
+            <audio controls class="w-full audio-element" src="assets/audio/somber.mp3"></audio>
+            <a href="assets/audio/somber.mp3" download="悲伤深情.mp3" class="download-btn group">
+              <i class="fa fa-download mr-2"></i>
+              下载此音频
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="bg-neutral-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0 text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start space-x-2 mb-3">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+              <i class="fa fa-book text-white"></i>
+            </div>
+            <span class="text-lg font-bold">儿童红色剧本杀</span>
+          </div>
+          <p class="text-neutral-400 text-sm">传承红色基因，培育时代新人</p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="social-icon"><i class="fa fa-weixin text-2xl"></i></a>
+          <a href="#" class="social-icon"><i class="fa fa-weibo text-2xl"></i></a>
+          <a href="#" class="social-icon"><i class="fa fa-envelope text-2xl"></i></a>
+        </div>
+      </div>
+      <div class="border-t border-neutral-700 mt-8 pt-8 text-center text-neutral-500 text-sm">
+        <p>© 2025 儿童红色剧本杀. 版权所有.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="blind-box-overlay"
+    class="fixed inset-0 bg-neutral-100/70 backdrop-blur-md z-[1000] flex items-center justify-center transition-opacity duration-500 opacity-0 pointer-events-none">
+    <div id="bubble-container" class="absolute inset-0"></div>
+    <button id="closeBlindBoxBtn"
+      class="absolute top-8 right-8 text-neutral-800 text-4xl hover:text-primary transition-transform duration-300 hover:rotate-90">
+      <i class="fa fa-times-circle"></i>
+    </button>
+    <div class="text-center text-neutral-800 text-shadow">
+      <h2 class="text-4xl font-bold mb-2">选择你的命运泡泡！</h2>
+      <p>点击泡泡，开启一段未知的红色之旅</p>
+    </div>
+  </div>
+
+  <div id="info-modal-overlay"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1000] flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+
+    <div id="info-modal-content"
+      class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform scale-95 transition-all duration-300">
+      <div
+        class="sticky top-0 bg-white/80 backdrop-blur-lg p-5 border-b border-neutral-200 flex justify-between items-center z-10">
+        <h2 class="text-xl md:text-2xl font-bold text-neutral-800 flex items-center">
+          <i class="fa fa-flag text-primary mr-3"></i>
+          一次关于传承的探索之旅
+        </h2>
+        <button id="close-modal-btn"
+          class="text-neutral-500 hover:text-primary text-2xl transition-transform hover:rotate-90">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+
+      <div>
+        <div class="relative bg-neutral-800 text-white text-center p-8 md:p-12">
+          <div class="absolute inset-0">
+            <img src="assets/images/header-1.jpg" alt="红色之旅" class="w-full h-full object-cover opacity-20">
+          </div>
+          <div class="relative z-10">
+            <p class="text-xl md:text-2xl font-semibold italic">“为有牺牲多壮志，敢教日月换新天。”</p>
+            <p class="mt-4 text-white/80">— 毛泽东</p>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-10 space-y-12">
+          <div>
+            <h3 class="text-2xl font-bold text-neutral-800 mb-6 text-center">我们的征途</h3>
+            <div class="timeline-container">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <time class="font-semibold text-primary">故事的开始 · 缘起</time>
+                  <h4 class="text-lg font-bold my-1">发现基层教育的共同困境</h4>
+                  <p class="text-neutral-600 text-sm">在社会实践中，我们发现许多社区和学校虽有心推广红色教育，却普遍面临“优质剧本稀缺、组织成本高昂、缺乏专业引导”的巨大挑战。</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <time class="font-semibold text-primary">技术的应用 · 破局</time>
+                  <h4 class="text-lg font-bold my-1">用科技打破“想做却做不了”的僵局</h4>
+                  <p class="text-neutral-600 text-sm">“以前筹备一场活动要几天，现在半小时就能搞定！”
+                    为了应对挑战，我们发挥信息学科优势，决心打造一个能让红色教育**轻松落地、遍地开花**的工具。于是，这个平台诞生了。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <h3 class="text-2xl font-bold text-neutral-800 mb-6 text-center">我们的解决方案</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+              <div class="p-5 bg-white rounded-lg border shadow-sm">
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl">
+                  <i class="fa fa-magic"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-1">海量剧本 一键生成</h4>
+                <p class="text-sm text-neutral-600">告别剧本荒！平台提供丰富的主题模板库，简单选择即可快速生成完整、专业的剧本。</p>
+              </div>
+              <div class="p-5 bg-white rounded-lg border shadow-sm">
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl">
+                  <i class="fa fa-paper-plane-o"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-1">轻松开启 低门槛</h4>
+                <p class="text-sm text-neutral-600">配套DM主持人手册，普通工作人员稍加培训即可上岗，极大降低了人力和时间成本。</p>
+              </div>
+              <div class="p-5 bg-white rounded-lg border shadow-sm">
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl">
+                  <i class="fa fa-volume-up"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-1">沉浸体验 声临其境</h4>
+                <p class="text-sm text-neutral-600">即将推出“背景语音包”，还原历史音效，让红色精神以更鲜活的方式触达青少年。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-primary/5 p-6 rounded-lg text-center">
+            <h3 class="text-xl font-bold text-primary mb-3">我们的愿景</h3>
+            <p class="text-neutral-700">
+              我们不止步于一个工具。我们希望通过深挖本土红色资源，让“红色穿越”更具地域感染力。我们的最终目标是：**让红色教育不止‘热闹一阵’，更能常态化开展，让红色基因在每个孩子心中生根发芽。**
+            </p>
+          </div>
+
+          <div class="text-center pt-8 border-t border-neutral-200">
+            <h4 class="font-bold text-lg text-neutral-700 mb-2">项目缘起</h4>
+            <p class="text-sm text-neutral-500">本平台由 <strong class="font-semibold">华中农业大学信息学院</strong> 的学子在社会实践中创始开发</p>
+            <p class="text-sm text-neutral-500">并得到了<strong class="font-semibold">基层社区服务中心</strong>的大力支持</p>
+          </div>
+
+          <div class="text-center pt-8">
+            <a href="#create" id="modal-cta-btn" class="btn btn-primary group w-full sm:w-auto text-base">
+              <i class="fa fa-users mr-2"></i>
+              现在，您也可以成为红色故事的讲述者
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="blind-box-result-overlay"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1001] flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+    <div id="blind-box-result-content"
+      class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col transform scale-95 transition-all duration-300">
+      <div class="p-5 border-b border-neutral-200 flex-shrink-0 flex justify-between items-center">
+        <h2 id="blind-box-result-title" class="text-2xl font-bold text-neutral-800"></h2>
+        <button id="close-blind-box-result-btn"
+          class="text-neutral-500 hover:text-primary text-2xl transition-transform hover:rotate-90">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div id="blind-box-result-body" class="p-8 space-y-8 overflow-y-auto">
+      </div>
+      <div class="p-4 bg-neutral-100 border-t border-neutral-200 flex-shrink-0 text-center">
+        <a id="view-full-detail-btn" href="#" class="btn btn-primary group">
+          <i class="fa fa-file-text-o mr-2"></i>查看完整详情页
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
